@@ -5,6 +5,7 @@
 	"compatibilityLevel": "JAVA_8",
 	"refmap": "immutable_advance_tooltip.refmap.json",
 	"mixins": [
+		"MixinItemStack"
 	],
 	"client": [
 	],

@@ -37,8 +37,8 @@ base {
 }
 
 java {
-    withSourcesJar()
-    withJavadocJar()
+//    withSourcesJar()
+//    withJavadocJar()
     toolchain.languageVersion = JavaLanguageVersion.of(21)
 }
 

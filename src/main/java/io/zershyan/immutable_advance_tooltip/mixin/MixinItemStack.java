@@ -15,11 +15,15 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 import java.util.List;
 
-@Mixin(value = ItemStack.class, remap = false)
+@Mixin(ItemStack.class)
 public class MixinItemStack {
     @WrapOperation(
             method = "getTooltipLines",
-            at = @At(value = "INVOKE", target = "Lnet/minecraftforge/event/ForgeEventFactory;onItemTooltip(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)Lnet/minecraftforge/event/entity/player/ItemTooltipEvent;")
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraftforge/event/ForgeEventFactory;onItemTooltip(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lnet/minecraft/world/item/TooltipFlag;)Lnet/minecraftforge/event/entity/player/ItemTooltipEvent;",
+                    remap = false
+            )
     )
     public ItemTooltipEvent cancelTooltipEvent(ItemStack itemStack, @Nullable Player entityPlayer, List<Component> list, TooltipFlag flags, Operation<ItemTooltipEvent> original) {
         return null;

@@ -5,9 +5,9 @@
 	"compatibilityLevel": "JAVA_21",
 	"refmap": "immutable_advance_tooltip.refmap.json",
 	"mixins": [
-		"MixinItemStack"
 	],
 	"client": [
+		"MixinItemStack"
 	],
 	"injectors": {
 		"defaultRequire": 1
